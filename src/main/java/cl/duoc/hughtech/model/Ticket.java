@@ -1,0 +1,108 @@
+package cl.duoc.hughtech.model;
+
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.Set;
+import java.util.HashSet;
+
+public abstract class Ticket {
+
+    private static final Set<String> PRIORIDADES_PERMITIDAS = new HashSet<>(Set.of("ALTA", "MEDIA", "BAJA"));
+    private static final Set<String> ESTADOS_PERMITIDOS = new HashSet<>(Set.of("ABIERTO", "EN PROCESO", "CERRADO"));
+
+    private String numeroTicket;
+    private LocalDate fechaCreacion;
+    private LocalTime horaCreacion;
+    private String descripcion;
+    private String prioridad;
+    private String estado;
+
+
+    public Ticket(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, String estado) {
+        this.setNumeroTicket(numeroTicket);
+        this.setFechaCreacion(fechaCreacion);
+        this.setHoraCreacion(horaCreacion);
+        this.setDescripcion(descripcion);
+        this.setPrioridad(prioridad);
+        this.setEstado(estado);
+    }
+
+    public String getNumeroTicket() {
+        return numeroTicket;
+    }
+
+    public abstract void setNumeroTicket(String numeroTicket) throws IllegalArgumentException;
+
+    public LocalDate getFechaCreacion() {
+        return fechaCreacion;
+    }
+
+    public void setFechaCreacion(LocalDate fechaCreacion) throws IllegalArgumentException {
+        if (fechaCreacion == null) {
+            throw new IllegalArgumentException("Fecha es null.");
+        }
+        if (fechaCreacion.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Fecha es posterior a la fecha actual (fecha ingresada: " + fechaCreacion + ", fecha actual: " + LocalDate.now() + ").");
+        }
+        this.fechaCreacion = fechaCreacion;
+    }
+
+    public LocalTime getHoraCreacion() {
+        return horaCreacion;
+    }
+
+    public void setHoraCreacion(LocalTime horaCreacion) throws IllegalArgumentException {
+        if (horaCreacion == null) {
+            throw new IllegalArgumentException("Hora es null.");
+        }
+        this.horaCreacion = horaCreacion;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) throws IllegalArgumentException {
+        if (descripcion == null) {
+            throw new IllegalArgumentException("Descripción es null.");
+        }
+        if (descripcion.length() > 5000) {
+            throw new IllegalArgumentException("Descripción mayor a 5.000 carácteres.");
+        }
+        if (descripcion.isBlank()) {
+            throw new IllegalArgumentException("Descripción está en blanco.");
+        }
+        this.descripcion = descripcion;
+    }
+
+    public String getPrioridad() {
+        return prioridad;
+    }
+
+    public void setPrioridad(String prioridad) throws IllegalArgumentException {
+        if (prioridad == null) {
+            throw new IllegalArgumentException("Prioridad es null.");
+        }
+        if (!PRIORIDADES_PERMITIDAS.contains(prioridad)) {
+            throw new IllegalArgumentException("Prioridad no permitida: " + prioridad + ".");
+        }
+        this.prioridad = prioridad;
+
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) throws IllegalArgumentException {
+        if (estado == null) {
+            throw new IllegalArgumentException("Estado es es null.");
+        }
+        if  (!ESTADOS_PERMITIDOS.contains(estado)) {
+            throw new IllegalArgumentException("Estado no permitida: " + estado + ".");
+        }
+        this.estado = estado;
+    }
+
+    public abstract int calcularTiempoResolucionEstimado();
+}
