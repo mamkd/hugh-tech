@@ -16,15 +16,22 @@ public abstract class Ticket {
     private String descripcion;
     private String prioridad;
     private String estado;
+    private Cliente clienteOriginador;
+    private Tecnico tecnicoCreador;
+    private Tecnico tecnicoResponsable;
 
 
-    public Ticket(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, String estado) {
+
+    public Ticket(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, String estado, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable) {
         this.setNumeroTicket(numeroTicket);
         this.setFechaCreacion(fechaCreacion);
         this.setHoraCreacion(horaCreacion);
         this.setDescripcion(descripcion);
         this.setPrioridad(prioridad);
         this.setEstado(estado);
+        this.setClienteOriginador(clienteOriginador);
+        this.setTecnicoCreador(tecnicoCreador);
+        this.setTecnicoResponsable(tecnicoResponsable);
     }
 
     public String getNumeroTicket() {
@@ -102,6 +109,39 @@ public abstract class Ticket {
             throw new IllegalArgumentException("Estado no permitida: " + estado + ".");
         }
         this.estado = estado;
+    }
+
+    public Cliente getClienteOriginador() {
+        return clienteOriginador;
+    }
+
+    public void setClienteOriginador(Cliente clienteOriginador) throws IllegalArgumentException {
+        if (clienteOriginador == null) {
+            throw new IllegalArgumentException("Cliente originador es null.");
+        }
+        this.clienteOriginador = clienteOriginador;
+    }
+
+    public Tecnico getTecnicoCreador() {
+        return tecnicoCreador;
+    }
+
+    public void setTecnicoCreador(Tecnico tecnicoCreador) throws IllegalArgumentException {
+        if (tecnicoCreador == null) {
+            throw new IllegalArgumentException("Técnico creador es null.");
+        }
+        this.tecnicoCreador = tecnicoCreador;
+    }
+
+    public Tecnico getTecnicoResponsable() {
+        return tecnicoResponsable;
+    }
+
+    public void setTecnicoResponsable(Tecnico tecnicoResponsable) throws IllegalArgumentException {
+        if (tecnicoResponsable == null) {
+            throw new IllegalArgumentException("Tecnico responsable es null.");
+        }
+        this.tecnicoResponsable = tecnicoResponsable;
     }
 
     public abstract int calcularTiempoResolucionEstimado();
