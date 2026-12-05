@@ -23,13 +23,13 @@ public abstract class Ticket {
 
 
 
-    public Ticket(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, String estado, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable) {
+    public Ticket(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable) {
         this.setNumeroTicket(numeroTicket);
         this.setFechaCreacion(fechaCreacion);
         this.setHoraCreacion(horaCreacion);
         this.setDescripcion(descripcion);
         this.setPrioridad(prioridad);
-        this.setEstado(estado);
+        this.estado = "ABIERTO";
         this.setClienteOriginador(clienteOriginador);
         this.setTecnicoCreador(tecnicoCreador);
         this.setTecnicoResponsable(tecnicoResponsable);
@@ -112,6 +112,15 @@ public abstract class Ticket {
         }
         this.estado = estado;
     }
+
+    public void procesar() throws CambioEstadoException {
+        if (!this.getEstado().equals("ABIERTO")) {
+            throw new CambioEstadoException("Se intentó pasar del estado " +  this.getEstado() + " a EN PROCESO.");
+        }
+        this.setEstado("EN PROCESO");
+    }
+
+    public abstract void cerrar() throws CambioEstadoException;
 
     public Cliente getClienteOriginador() {
         return clienteOriginador;
