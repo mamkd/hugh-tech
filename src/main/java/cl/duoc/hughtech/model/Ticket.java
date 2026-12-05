@@ -9,6 +9,7 @@ public abstract class Ticket {
 
     private static final Set<String> PRIORIDADES_PERMITIDAS = new HashSet<>(Set.of("ALTA", "MEDIA", "BAJA"));
     private static final Set<String> ESTADOS_PERMITIDOS = new HashSet<>(Set.of("ABIERTO", "EN PROCESO", "CERRADO"));
+    private static final String REGEX_NUMERO_TICKET = "[A-Z]{2}\\d{6}";
 
     private String numeroTicket;
     private LocalDate fechaCreacion;
@@ -38,7 +39,15 @@ public abstract class Ticket {
         return numeroTicket;
     }
 
-    public abstract void setNumeroTicket(String numeroTicket) throws IllegalArgumentException;
+    public void setNumeroTicket(String numeroTicket) throws IllegalArgumentException {
+        if (numeroTicket == null) {
+            throw new IllegalArgumentException("Número de ticket es null.");
+        }
+        if (!numeroTicket.matches(REGEX_NUMERO_TICKET)) {
+            throw new IllegalArgumentException("Número de ticket en formato incorrecto.");
+        }
+        this.numeroTicket = numeroTicket;
+    };
 
     public LocalDate getFechaCreacion() {
         return fechaCreacion;
@@ -144,5 +153,5 @@ public abstract class Ticket {
         this.tecnicoResponsable = tecnicoResponsable;
     }
 
-    public abstract int calcularTiempoResolucionEstimado();
+    public abstract double calcularTiempoResolucionEstimado();
 }
