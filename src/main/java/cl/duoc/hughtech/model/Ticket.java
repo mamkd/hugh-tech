@@ -40,13 +40,13 @@ public abstract class Ticket {
     }
 
     public void setNumeroTicket(String numeroTicket) throws IllegalArgumentException {
-        if (numeroTicket == null) {
-            throw new IllegalArgumentException("Número de ticket es null.");
+        if (UtilsValidacion.validarTextoGenerico(numeroTicket, "Numero de ticket", 8)) {
+            if (!numeroTicket.matches(REGEX_NUMERO_TICKET)) {
+                throw new IllegalArgumentException("Número de ticket en formato incorrecto.");
+            } else {
+                this.numeroTicket = numeroTicket;
+            }
         }
-        if (!numeroTicket.matches(REGEX_NUMERO_TICKET)) {
-            throw new IllegalArgumentException("Número de ticket en formato incorrecto.");
-        }
-        this.numeroTicket = numeroTicket;
     };
 
     public LocalDate getFechaCreacion() {
@@ -79,16 +79,9 @@ public abstract class Ticket {
     }
 
     public void setDescripcion(String descripcion) throws IllegalArgumentException {
-        if (descripcion == null) {
-            throw new IllegalArgumentException("Descripción es null.");
+        if (UtilsValidacion.validarTextoGenerico(descripcion, "Descripción", 5000)) {
+            this.descripcion = descripcion;
         }
-        if (descripcion.length() > 5000) {
-            throw new IllegalArgumentException("Descripción mayor a 5.000 carácteres.");
-        }
-        if (descripcion.isBlank()) {
-            throw new IllegalArgumentException("Descripción está en blanco.");
-        }
-        this.descripcion = descripcion;
     }
 
     public String getPrioridad() {

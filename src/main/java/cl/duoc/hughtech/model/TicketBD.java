@@ -29,16 +29,9 @@ public class TicketBD extends Ticket implements Reabrible {
     }
 
     public void setNombreProducto(String nombreProducto) throws IllegalArgumentException {
-        if  (nombreProducto == null) {
-            throw new IllegalArgumentException("Nombre de producto es null.");
+        if (UtilsValidacion.validarTextoGenerico(nombreProducto, "Nombre del producto", 500)) {
+            this.nombreProducto = nombreProducto;
         }
-        if (nombreProducto.isBlank()) {
-            throw new IllegalArgumentException("Nombre de producto está en blanco.");
-        }
-        if (nombreProducto.length() > 500) {
-            throw new IllegalArgumentException("Nombre del producto excede los 500 carácteres.");
-        }
-        this.nombreProducto = nombreProducto;
     }
 
     public String getVersionProducto() {
@@ -46,16 +39,9 @@ public class TicketBD extends Ticket implements Reabrible {
     }
 
     public void setVersionProducto(String versionProducto) throws IllegalArgumentException {
-        if (versionProducto == null) {
-            throw new IllegalArgumentException("Version del producto es null.");
+        if (UtilsValidacion.validarTextoGenerico(versionProducto, "Versión del producto", 50)) {
+            this.versionProducto = versionProducto;
         }
-        if (versionProducto.isBlank()) {
-            throw new IllegalArgumentException("Versión del producto está en blanco.");
-        }
-        if (versionProducto.length() > 50) {
-            throw new IllegalArgumentException("Versión del producto excede los 50 carácteres.");
-        }
-        this.versionProducto = versionProducto;
     }
 
     public String getCodigoErrorSQL() {
@@ -63,16 +49,9 @@ public class TicketBD extends Ticket implements Reabrible {
     }
 
     public void setCodigoErrorSQL(String codigoErrorSQL) throws IllegalArgumentException {
-        if (codigoErrorSQL == null) {
-            throw new IllegalArgumentException("Código de error SQL es null.");
+        if (UtilsValidacion.validarTextoGenerico(codigoErrorSQL, "Código de error", 50)) {
+            this.codigoErrorSQL = codigoErrorSQL;
         }
-        if (codigoErrorSQL.isBlank()) {
-            throw new IllegalArgumentException("Código de error está en blanco.");
-        }
-        if (codigoErrorSQL.length() > 50) {
-            throw new IllegalArgumentException("Código de error excede los 50 carácteres.");
-        }
-        this.codigoErrorSQL = codigoErrorSQL;
     }
 
     public String getMensajeError() {
@@ -80,16 +59,9 @@ public class TicketBD extends Ticket implements Reabrible {
     }
 
     public void setMensajeError(String mensajeError) throws IllegalArgumentException {
-        if (mensajeError == null) {
-            throw new IllegalArgumentException("Mensaje de error es null.");
+        if (UtilsValidacion.validarTextoGenerico(mensajeError, "Mensaje de error", 5000)) {
+            this.mensajeError = mensajeError;
         }
-        if (mensajeError.isBlank()) {
-            throw new IllegalArgumentException("Mensaje de error está en blanco.");
-        }
-        if (mensajeError.length() > 5000) {
-            throw new IllegalArgumentException("Mensaje de error excede los 5000 carácteres.");
-        }
-        this.mensajeError = mensajeError;
     }
 
     public String getSistemaOperativo() {
@@ -97,16 +69,9 @@ public class TicketBD extends Ticket implements Reabrible {
     }
 
     public void setSistemaOperativo(String sistemaOperativo) throws IllegalArgumentException {
-        if (sistemaOperativo == null) {
-            throw new IllegalArgumentException("Sistema operativo es null.");
+        if (UtilsValidacion.validarTextoGenerico(sistemaOperativo, "Nombre del sistema operativo", 100)) {
+            this.sistemaOperativo = sistemaOperativo;
         }
-        if (sistemaOperativo.isBlank()) {
-            throw new IllegalArgumentException("Sistema operativo está en blanco..");
-        }
-        if (sistemaOperativo.length() > 100) {
-            throw new IllegalArgumentException("Nombre del sistema operativo excede los 100 carácteres.");
-        }
-        this.sistemaOperativo = sistemaOperativo;
     }
 
     public String getIdentificadorLicencia() {
@@ -114,16 +79,9 @@ public class TicketBD extends Ticket implements Reabrible {
     }
 
     public void setIdentificadorLicencia(String identificadorLicencia) throws IllegalArgumentException {
-        if (identificadorLicencia == null) {
-            throw new IllegalArgumentException("Identificador de licencia es null.");
+        if (UtilsValidacion.validarTextoGenerico(identificadorLicencia, "Identificador de licencia", 100)) {
+            this.identificadorLicencia = identificadorLicencia;
         }
-        if (identificadorLicencia.isBlank()) {
-            throw new IllegalArgumentException("Identificador de licencia está en blanco.");
-        }
-        if (identificadorLicencia.length() > 100) {
-            throw new IllegalArgumentException("Identificador de licencia excede los 100 carácteres.");
-        }
-        this.identificadorLicencia = identificadorLicencia;
     }
 
     public double calcularTiempoResolucionEstimado() {

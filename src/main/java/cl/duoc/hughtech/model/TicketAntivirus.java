@@ -34,19 +34,6 @@ public class TicketAntivirus extends Ticket implements Reabrible {
     private String categoriaProblema;
     private String categoriaMalware;
 
-    public static boolean validarTextoGenerico(String textoPorValidar, String nombreValor, int longitudMaxima) throws IllegalArgumentException {
-        if (textoPorValidar == null) {
-            throw new IllegalArgumentException(nombreValor + "es null.");
-        }
-        if (textoPorValidar.isBlank()) {
-            throw new IllegalArgumentException(nombreValor + "está en blanco.");
-        }
-        if (textoPorValidar.length() > longitudMaxima) {
-            throw new IllegalArgumentException(nombreValor + "excede los " + longitudMaxima + " carácteres.");
-        }
-        return true;
-    }
-
     public TicketAntivirus(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, String estado, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String versionAntivirus, String versionMotor, String versionVirusDefinition, LocalDate fechaUltimaActualizacion, boolean proteccionTiempoRealActivada, double porcentajeUsoCPU, double usoMemoria, String planCliente, String categoriaProblema, String categoriaMalware) {
         super(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, estado, clienteOriginador, tecnicoCreador, tecnicoResponsable);
         this.setVersionAntivirus(versionAntivirus);
@@ -66,7 +53,7 @@ public class TicketAntivirus extends Ticket implements Reabrible {
     }
 
     public void setVersionAntivirus(String versionAntivirus) throws IllegalArgumentException {
-        if (TicketAntivirus.validarTextoGenerico(versionAntivirus, "Versión antivirus", 50)) {
+        if (UtilsValidacion.validarTextoGenerico(versionAntivirus, "Versión antivirus", 50)) {
             this.versionAntivirus = versionAntivirus;
         }
     }
@@ -76,7 +63,7 @@ public class TicketAntivirus extends Ticket implements Reabrible {
     }
 
     public void setVersionMotor(String versionMotor) throws IllegalArgumentException {
-        if (TicketAntivirus.validarTextoGenerico(versionMotor, "Versión del motor del antivirus", 50)) {
+        if (UtilsValidacion.validarTextoGenerico(versionMotor, "Versión del motor del antivirus", 50)) {
             this.versionMotor = versionMotor;
         }
     }
@@ -86,7 +73,7 @@ public class TicketAntivirus extends Ticket implements Reabrible {
     }
 
     public void setVersionVirusDefinition(String versionVirusDefinition) throws IllegalArgumentException {
-        if (TicketAntivirus.validarTextoGenerico(versionVirusDefinition, "Versión de definición de virus", 50)) {
+        if (UtilsValidacion.validarTextoGenerico(versionVirusDefinition, "Versión de definición de virus", 50)) {
             this.versionVirusDefinition = versionVirusDefinition;
         }
     }
@@ -143,7 +130,7 @@ public class TicketAntivirus extends Ticket implements Reabrible {
     }
 
     public void setPlanCliente(String planCliente) throws IllegalArgumentException {
-        if (TicketAntivirus.validarTextoGenerico(planCliente, "Nombre del plan del cliente", 200)) {
+        if (UtilsValidacion.validarTextoGenerico(planCliente, "Nombre del plan del cliente", 200)) {
             this.planCliente = planCliente;
         }
     }
@@ -153,7 +140,7 @@ public class TicketAntivirus extends Ticket implements Reabrible {
     }
 
     public void setCategoriaProblema(String categoriaProblema) throws IllegalArgumentException {
-        if (TicketAntivirus.validarTextoGenerico(categoriaProblema, "Categoría del problema", 50)) {
+        if (UtilsValidacion.validarTextoGenerico(categoriaProblema, "Categoría del problema", 50)) {
             if (!FACTOR_CATEGORIA.containsKey(categoriaProblema)) {
                 throw new IllegalArgumentException("Categoría de problema no válida.");
             }
@@ -166,7 +153,7 @@ public class TicketAntivirus extends Ticket implements Reabrible {
     }
 
     public void setCategoriaMalware(String categoriaMalware) throws IllegalArgumentException {
-        if (TicketAntivirus.validarTextoGenerico(categoriaMalware, "Categoría del problema", 50)) {
+        if (UtilsValidacion.validarTextoGenerico(categoriaMalware, "Categoría del problema", 50)) {
             if (!this.categoriaMalware.equals("MALWARE")) {
                 throw new IllegalArgumentException("No puede asignarse una categoría de malware si la categoría de problema no es MALWARE.");
             }
