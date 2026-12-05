@@ -7,6 +7,9 @@ public class TicketBD extends Ticket implements Reabrible {
 
     public static final String REGEX_NUMERO_TICKET = "BD-\\d{6}";
 
+    public static final int MAXIMO_PERMITIDO = 50;
+    public static int cantidadActual = 0;
+
     private String nombreProducto;
     private String versionProducto;
     private String codigoErrorSQL;
@@ -14,8 +17,8 @@ public class TicketBD extends Ticket implements Reabrible {
     private String sistemaOperativo;
     private String identificadorLicencia;
 
-    public TicketBD(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, String estado, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String nombreProducto, String versionProducto, String codigoErrorSQL, String mensajeError, String sistemaOperativo, String identificadorLicencia) {
-        super(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, estado, clienteOriginador, tecnicoCreador, tecnicoResponsable);
+    public TicketBD(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String nombreProducto, String versionProducto, String codigoErrorSQL, String mensajeError, String sistemaOperativo, String identificadorLicencia) {
+        super(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, clienteOriginador, tecnicoCreador, tecnicoResponsable);
         this.setNombreProducto(nombreProducto);
         this.setVersionProducto(versionProducto);
         this.setCodigoErrorSQL(codigoErrorSQL);
@@ -88,6 +91,14 @@ public class TicketBD extends Ticket implements Reabrible {
         return 10.0;
     }
 
+    public void cerrar() throws CambioEstadoException {
+        if (this.getEstado().equals("CERRADO")) {
+            throw new CambioEstadoException("Se intentó cerrar un estado que ya está cerrado.");
+        }
+        cantidadActual--;
+        this.setEstado("CERRADO");
+    }
+
     public boolean isReabrible() {
         if (this.getEstado().equals("CERRADO")) {
             return true;
@@ -99,6 +110,16 @@ public class TicketBD extends Ticket implements Reabrible {
     public void reabrir() {
         if (this.isReabrible()) {
             this.estado = "ABIERTO";
+            cantidadActual--;
+        }
+    }
+
+    public static TicketBD crearTicketBD(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String nombreProducto, String versionProducto, String codigoErrorSQL, String mensajeError, String sistemaOperativo, String identificadorLicencia) throws CuotaMaximaException {
+        if (cantidadActual < MAXIMO_PERMITIDO) {
+            cantidadActual++;
+            return new TicketBD(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, clienteOriginador, tecnicoCreador, tecnicoResponsable, nombreProducto, versionProducto, codigoErrorSQL, mensajeError, sistemaOperativo, identificadorLicencia);
+        } else {
+            throw new CuotaMaximaException("Cuota máxima alcanzada: " + MAXIMO_PERMITIDO);
         }
     }
 
