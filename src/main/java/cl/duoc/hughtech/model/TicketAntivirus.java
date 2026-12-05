@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.HashMap;
 import java.time.LocalDate;
 
-public class TicketAntivirus extends Ticket {
+public class TicketAntivirus extends Ticket implements Reabrible {
 
     private static final Map<String, Double> FACTOR_CATEGORIA = new HashMap<>(Map.of(
             "MALWARE", 4.0,
@@ -180,6 +180,20 @@ public class TicketAntivirus extends Ticket {
     public double calcularTiempoResolucionEstimado() {
         double exponente = FACTOR_CATEGORIA.get(this.categoriaProblema) * ((this.categoriaMalware == null) ? 1.0 : FACTOR_MALWARE.get(this.categoriaMalware));
         return Math.ceil(1.5 * Math.pow(2.0, exponente));
+    }
+
+    public boolean isReabrible() {
+        if (this.getCategoriaProblema().equals("MALWARE") && this.getEstado().equals("CERRADO")) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public void reabrir() {
+        if (this.isReabrible()) {
+            this.estado = "ABIERTO";
+        }
     }
 
 }

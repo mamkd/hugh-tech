@@ -11,15 +11,15 @@ public abstract class Ticket {
     private static final Set<String> ESTADOS_PERMITIDOS = new HashSet<>(Set.of("ABIERTO", "EN PROCESO", "CERRADO"));
     private static final String REGEX_NUMERO_TICKET = "[A-Z]{2}\\d{6}";
 
-    private String numeroTicket;
-    private LocalDate fechaCreacion;
-    private LocalTime horaCreacion;
-    private String descripcion;
-    private String prioridad;
-    private String estado;
-    private Cliente clienteOriginador;
-    private Tecnico tecnicoCreador;
-    private Tecnico tecnicoResponsable;
+    protected String numeroTicket;
+    protected LocalDate fechaCreacion;
+    protected LocalTime horaCreacion;
+    protected String descripcion;
+    protected String prioridad;
+    protected String estado;
+    protected Cliente clienteOriginador;
+    protected Tecnico tecnicoCreador;
+    protected Tecnico tecnicoResponsable;
 
 
 

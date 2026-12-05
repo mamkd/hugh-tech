@@ -3,7 +3,7 @@ package cl.duoc.hughtech.model;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class TicketBD extends Ticket {
+public class TicketBD extends Ticket implements Reabrible {
 
     public static final String REGEX_NUMERO_TICKET = "BD-\\d{6}";
 
@@ -129,4 +129,19 @@ public class TicketBD extends Ticket {
     public double calcularTiempoResolucionEstimado() {
         return 10.0;
     }
+
+    public boolean isReabrible() {
+        if (this.getEstado().equals("CERRADO")) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public void reabrir() {
+        if (this.isReabrible()) {
+            this.estado = "ABIERTO";
+        }
+    }
+
 }
