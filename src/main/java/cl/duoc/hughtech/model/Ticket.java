@@ -11,25 +11,25 @@ public abstract class Ticket {
     private static final Set<String> ESTADOS_PERMITIDOS = new HashSet<>(Set.of("ABIERTO", "EN PROCESO", "CERRADO"));
     private static final String REGEX_NUMERO_TICKET = "[A-Z]{2}\\d{6}";
 
-    private String numeroTicket;
-    private LocalDate fechaCreacion;
-    private LocalTime horaCreacion;
-    private String descripcion;
-    private String prioridad;
-    private String estado;
-    private Cliente clienteOriginador;
-    private Tecnico tecnicoCreador;
-    private Tecnico tecnicoResponsable;
+    protected String numeroTicket;
+    protected LocalDate fechaCreacion;
+    protected LocalTime horaCreacion;
+    protected String descripcion;
+    protected String prioridad;
+    protected String estado;
+    protected Cliente clienteOriginador;
+    protected Tecnico tecnicoCreador;
+    protected Tecnico tecnicoResponsable;
 
 
 
-    public Ticket(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, String estado, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable) {
+    public Ticket(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable) {
         this.setNumeroTicket(numeroTicket);
         this.setFechaCreacion(fechaCreacion);
         this.setHoraCreacion(horaCreacion);
         this.setDescripcion(descripcion);
         this.setPrioridad(prioridad);
-        this.setEstado(estado);
+        this.estado = "ABIERTO";
         this.setClienteOriginador(clienteOriginador);
         this.setTecnicoCreador(tecnicoCreador);
         this.setTecnicoResponsable(tecnicoResponsable);
@@ -40,13 +40,13 @@ public abstract class Ticket {
     }
 
     public void setNumeroTicket(String numeroTicket) throws IllegalArgumentException {
-        if (numeroTicket == null) {
-            throw new IllegalArgumentException("Número de ticket es null.");
+        if (UtilsValidacion.validarTextoGenerico(numeroTicket, "Numero de ticket", 8)) {
+            if (!numeroTicket.matches(REGEX_NUMERO_TICKET)) {
+                throw new IllegalArgumentException("Número de ticket en formato incorrecto.");
+            } else {
+                this.numeroTicket = numeroTicket;
+            }
         }
-        if (!numeroTicket.matches(REGEX_NUMERO_TICKET)) {
-            throw new IllegalArgumentException("Número de ticket en formato incorrecto.");
-        }
-        this.numeroTicket = numeroTicket;
     };
 
     public LocalDate getFechaCreacion() {
@@ -79,16 +79,9 @@ public abstract class Ticket {
     }
 
     public void setDescripcion(String descripcion) throws IllegalArgumentException {
-        if (descripcion == null) {
-            throw new IllegalArgumentException("Descripción es null.");
+        if (UtilsValidacion.validarTextoGenerico(descripcion, "Descripción", 5000)) {
+            this.descripcion = descripcion;
         }
-        if (descripcion.length() > 5000) {
-            throw new IllegalArgumentException("Descripción mayor a 5.000 carácteres.");
-        }
-        if (descripcion.isBlank()) {
-            throw new IllegalArgumentException("Descripción está en blanco.");
-        }
-        this.descripcion = descripcion;
     }
 
     public String getPrioridad() {
@@ -119,6 +112,15 @@ public abstract class Ticket {
         }
         this.estado = estado;
     }
+
+    public void procesar() throws CambioEstadoException {
+        if (!this.getEstado().equals("ABIERTO")) {
+            throw new CambioEstadoException("Se intentó pasar del estado " +  this.getEstado() + " a EN PROCESO.");
+        }
+        this.setEstado("EN PROCESO");
+    }
+
+    public abstract void cerrar() throws CambioEstadoException;
 
     public Cliente getClienteOriginador() {
         return clienteOriginador;

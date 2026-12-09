@@ -5,7 +5,7 @@ import java.util.Map;
 import java.util.HashMap;
 import java.time.LocalDate;
 
-public class TicketAntivirus extends Ticket {
+public class TicketAntivirus extends Ticket implements Reabrible {
 
     private static final Map<String, Double> FACTOR_CATEGORIA = new HashMap<>(Map.of(
             "MALWARE", 4.0,
@@ -23,6 +23,9 @@ public class TicketAntivirus extends Ticket {
             "RANSOMWARE", 4.0
     ));
 
+    public static final int MAXIMO_PERMITIDO = 100;
+    public static int cantidadActual = 0;
+
     private String versionAntivirus;
     private String versionMotor;
     private String versionVirusDefinition;
@@ -34,21 +37,8 @@ public class TicketAntivirus extends Ticket {
     private String categoriaProblema;
     private String categoriaMalware;
 
-    public static boolean validarTextoGenerico(String textoPorValidar, String nombreValor, int longitudMaxima) throws IllegalArgumentException {
-        if (textoPorValidar == null) {
-            throw new IllegalArgumentException(nombreValor + "es null.");
-        }
-        if (textoPorValidar.isBlank()) {
-            throw new IllegalArgumentException(nombreValor + "está en blanco.");
-        }
-        if (textoPorValidar.length() > longitudMaxima) {
-            throw new IllegalArgumentException(nombreValor + "excede los " + longitudMaxima + " carácteres.");
-        }
-        return true;
-    }
-
-    public TicketAntivirus(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, String estado, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String versionAntivirus, String versionMotor, String versionVirusDefinition, LocalDate fechaUltimaActualizacion, boolean proteccionTiempoRealActivada, double porcentajeUsoCPU, double usoMemoria, String planCliente, String categoriaProblema, String categoriaMalware) {
-        super(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, estado, clienteOriginador, tecnicoCreador, tecnicoResponsable);
+    public TicketAntivirus(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String versionAntivirus, String versionMotor, String versionVirusDefinition, LocalDate fechaUltimaActualizacion, boolean proteccionTiempoRealActivada, double porcentajeUsoCPU, double usoMemoria, String planCliente, String categoriaProblema, String categoriaMalware) {
+        super(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, clienteOriginador, tecnicoCreador, tecnicoResponsable);
         this.setVersionAntivirus(versionAntivirus);
         this.setVersionMotor(versionMotor);
         this.setVersionVirusDefinition(versionVirusDefinition);
@@ -66,7 +56,7 @@ public class TicketAntivirus extends Ticket {
     }
 
     public void setVersionAntivirus(String versionAntivirus) throws IllegalArgumentException {
-        if (TicketAntivirus.validarTextoGenerico(versionAntivirus, "Versión antivirus", 50)) {
+        if (UtilsValidacion.validarTextoGenerico(versionAntivirus, "Versión antivirus", 50)) {
             this.versionAntivirus = versionAntivirus;
         }
     }
@@ -76,7 +66,7 @@ public class TicketAntivirus extends Ticket {
     }
 
     public void setVersionMotor(String versionMotor) throws IllegalArgumentException {
-        if (TicketAntivirus.validarTextoGenerico(versionMotor, "Versión del motor del antivirus", 50)) {
+        if (UtilsValidacion.validarTextoGenerico(versionMotor, "Versión del motor del antivirus", 50)) {
             this.versionMotor = versionMotor;
         }
     }
@@ -86,7 +76,7 @@ public class TicketAntivirus extends Ticket {
     }
 
     public void setVersionVirusDefinition(String versionVirusDefinition) throws IllegalArgumentException {
-        if (TicketAntivirus.validarTextoGenerico(versionVirusDefinition, "Versión de definición de virus", 50)) {
+        if (UtilsValidacion.validarTextoGenerico(versionVirusDefinition, "Versión de definición de virus", 50)) {
             this.versionVirusDefinition = versionVirusDefinition;
         }
     }
@@ -143,7 +133,7 @@ public class TicketAntivirus extends Ticket {
     }
 
     public void setPlanCliente(String planCliente) throws IllegalArgumentException {
-        if (TicketAntivirus.validarTextoGenerico(planCliente, "Nombre del plan del cliente", 200)) {
+        if (UtilsValidacion.validarTextoGenerico(planCliente, "Nombre del plan del cliente", 200)) {
             this.planCliente = planCliente;
         }
     }
@@ -153,7 +143,7 @@ public class TicketAntivirus extends Ticket {
     }
 
     public void setCategoriaProblema(String categoriaProblema) throws IllegalArgumentException {
-        if (TicketAntivirus.validarTextoGenerico(categoriaProblema, "Categoría del problema", 50)) {
+        if (UtilsValidacion.validarTextoGenerico(categoriaProblema, "Categoría del problema", 50)) {
             if (!FACTOR_CATEGORIA.containsKey(categoriaProblema)) {
                 throw new IllegalArgumentException("Categoría de problema no válida.");
             }
@@ -166,7 +156,7 @@ public class TicketAntivirus extends Ticket {
     }
 
     public void setCategoriaMalware(String categoriaMalware) throws IllegalArgumentException {
-        if (TicketAntivirus.validarTextoGenerico(categoriaMalware, "Categoría del problema", 50)) {
+        if (UtilsValidacion.validarTextoGenerico(categoriaMalware, "Categoría del problema", 50)) {
             if (!this.categoriaMalware.equals("MALWARE")) {
                 throw new IllegalArgumentException("No puede asignarse una categoría de malware si la categoría de problema no es MALWARE.");
             }
@@ -180,6 +170,37 @@ public class TicketAntivirus extends Ticket {
     public double calcularTiempoResolucionEstimado() {
         double exponente = FACTOR_CATEGORIA.get(this.categoriaProblema) * ((this.categoriaMalware == null) ? 1.0 : FACTOR_MALWARE.get(this.categoriaMalware));
         return Math.ceil(1.5 * Math.pow(2.0, exponente));
+    }
+
+    public void cerrar() throws CambioEstadoException {
+        if (this.getEstado().equals("CERRADO")) {
+            throw new CambioEstadoException("Se intentó cerrar un estado que ya está cerrado.");
+        }
+        cantidadActual--;
+        this.setEstado("CERRADO");
+    }
+
+    public boolean isReabrible() {
+        if (this.getCategoriaProblema().equals("MALWARE") && this.getEstado().equals("CERRADO")) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    public void reabrir() {
+        if (this.isReabrible()) {
+            this.estado = "ABIERTO";
+            cantidadActual--;
+        }
+    }
+
+    public static TicketAntivirus crearTicketAntivirus(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String versionAntivirus, String versionMotor, String versionVirusDefinition, LocalDate fechaUltimaActualizacion, boolean proteccionTiempoRealActivada, double porcentajeUsoCPU, double usoMemoria, String planCliente, String categoriaProblema, String categoriaMalware) throws CuotaMaximaException {
+        if (cantidadActual < MAXIMO_PERMITIDO) {
+            return new TicketAntivirus(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, clienteOriginador, tecnicoCreador, tecnicoResponsable, versionAntivirus, versionMotor, versionVirusDefinition, fechaUltimaActualizacion, proteccionTiempoRealActivada, porcentajeUsoCPU, usoMemoria, planCliente, categoriaProblema, categoriaMalware);
+        } else {
+            throw new CuotaMaximaException("Cuota máxima alcanzada: " + MAXIMO_PERMITIDO);
+        }
     }
 
 }

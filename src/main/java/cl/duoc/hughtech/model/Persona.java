@@ -10,15 +10,15 @@ public abstract class Persona {
     private static final String REGEX_RUN = "\\d{8}";
     private static final String REGEX_VERIFICADOR_RUN = "[\\dK]";
 
-    private String run;
-    private String verificadorRun;
-    private String primerNombre;
-    private String segundoNombre;
-    private String primerApellido;
-    private String segundoApellido;
-    private String genero;
+    protected String run;
+    protected String verificadorRun;
+    protected String primerNombre;
+    protected String segundoNombre;
+    protected String primerApellido;
+    protected String segundoApellido;
+    protected String genero;
 
-    protected Persona(String run, String verificadorRun, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido, String genero) {
+    public Persona(String run, String verificadorRun, String primerNombre, String segundoNombre, String primerApellido, String segundoApellido, String genero) {
         this.setRun(run);
         this.setVerificadorRun(verificadorRun);
         this.setPrimerNombre(primerNombre);

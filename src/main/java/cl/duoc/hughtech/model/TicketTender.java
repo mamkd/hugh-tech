@@ -7,36 +7,27 @@ import java.util.HashMap;
 
 public class TicketTender extends Ticket {
 
-    private static final Map<String, Double> SISTEMAS_OPERATIVOS_PERMITIDOS = new HashMap<>(Map.of(
+    private static final Map<String, Double> TIEMPOS_SISTEMA_OPERATIVO = new HashMap<>(Map.of(
             "Linux", 2.0,
             "MacOS", 2.0,
             "Windows", 4.0
     ));
+
+    public static final int MAXIMO_PERMITIDO = 10;
+    public static int cantidadActual = 0;
+
 
     private String sistemaOperativo;
     private String edicionProducto;
     private String versionProducto;
     private String fabricanteGPU;
 
-    public TicketTender(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, String estado, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String sistemaOperativo, String edicionProducto, String versionProducto, String fabricanteGPU) {
-        super(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, estado, clienteOriginador, tecnicoCreador, tecnicoResponsable);
+    public TicketTender(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String sistemaOperativo, String edicionProducto, String versionProducto, String fabricanteGPU) {
+        super(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, clienteOriginador, tecnicoCreador, tecnicoResponsable);
         this.setSistemaOperativo(sistemaOperativo);
         this.setEdicionProducto(edicionProducto);
         this.setVersionProducto(versionProducto);
         this.setFabricanteGPU(fabricanteGPU);
-    }
-
-    public static boolean validarTextoGenerico(String textoPorValidar, String nombreValor, int longitudMaxima) throws IllegalArgumentException {
-        if (textoPorValidar == null) {
-            throw new IllegalArgumentException(nombreValor + "es null.");
-        }
-        if (textoPorValidar.isBlank()) {
-            throw new IllegalArgumentException(nombreValor + "está en blanco.");
-        }
-        if (textoPorValidar.length() > longitudMaxima) {
-            throw new IllegalArgumentException(nombreValor + "excede los " + longitudMaxima + " carácteres.");
-        }
-        return true;
     }
 
     public String getSistemaOperativo() {
@@ -44,8 +35,8 @@ public class TicketTender extends Ticket {
     }
 
     public void setSistemaOperativo(String sistemaOperativo) {
-        if (TicketTender.validarTextoGenerico(sistemaOperativo, "Sistema operativo", 200)) {
-            if (!SISTEMAS_OPERATIVOS_PERMITIDOS.containsKey(sistemaOperativo)) {
+        if (UtilsValidacion.validarTextoGenerico(sistemaOperativo, "Sistema operativo", 200)) {
+            if (!TIEMPOS_SISTEMA_OPERATIVO.containsKey(sistemaOperativo)) {
                 throw new IllegalArgumentException("Sistema operativo no permitido: " + sistemaOperativo);
             }
         }
@@ -57,7 +48,7 @@ public class TicketTender extends Ticket {
     }
 
     public void setEdicionProducto(String edicionProducto) {
-        if (TicketTender.validarTextoGenerico(edicionProducto, "Edición del producto", 200)) {
+        if (UtilsValidacion.validarTextoGenerico(edicionProducto, "Edición del producto", 200)) {
             this.edicionProducto = edicionProducto;
         }
     }
@@ -67,7 +58,7 @@ public class TicketTender extends Ticket {
     }
 
     public void setVersionProducto(String versionProducto) {
-        if (TicketTender.validarTextoGenerico(versionProducto, "Versión del producto", 50)) {
+        if (UtilsValidacion.validarTextoGenerico(versionProducto, "Versión del producto", 50)) {
             this.versionProducto = versionProducto;
         }
     }
@@ -77,13 +68,30 @@ public class TicketTender extends Ticket {
     }
 
     public void setFabricanteGPU(String fabricanteGPU) {
-        if (TicketTender.validarTextoGenerico(fabricanteGPU, "Nombre del fabricante de la GPU", 100)) {
+        if (UtilsValidacion.validarTextoGenerico(fabricanteGPU, "Nombre del fabricante de la GPU", 100)) {
             this.fabricanteGPU = fabricanteGPU;
         }
     }
 
+    public void cerrar() throws CambioEstadoException {
+        if (this.getEstado().equals("CERRADO")) {
+            throw new CambioEstadoException("Se intentó cerrar un estado que ya está cerrado.");
+        }
+        cantidadActual--;
+        this.setEstado("CERRADO");
+    }
+
     public double calcularTiempoResolucionEstimado() {
-        return SISTEMAS_OPERATIVOS_PERMITIDOS.get(this.sistemaOperativo);
+        return TIEMPOS_SISTEMA_OPERATIVO.get(this.sistemaOperativo);
+    }
+
+    public static TicketTender crearTicketTender(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String sistemaOperativo, String edicionProducto, String versionProducto, String fabricanteGPU) throws CuotaMaximaException {
+        if (cantidadActual < MAXIMO_PERMITIDO) {
+            cantidadActual++;
+            return new TicketTender(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, clienteOriginador, tecnicoCreador, tecnicoResponsable, sistemaOperativo, edicionProducto, versionProducto, fabricanteGPU);
+        } else {
+            throw new CuotaMaximaException("Cuota máxima alcanzada: " + MAXIMO_PERMITIDO);
+        }
     }
 
 }
