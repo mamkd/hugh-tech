@@ -5,10 +5,9 @@ import java.time.LocalTime;
 
 public class TicketBD extends Ticket implements Reabrible {
 
-    public static final String REGEX_NUMERO_TICKET = "BD-\\d{6}";
+    //public static final String REGEX_NUMERO_TICKET = "BD-\\d{6}";
 
     public static final int MAXIMO_PERMITIDO = 50;
-    public static int cantidadActual = 0;
 
     private String nombreProducto;
     private String versionProducto;
@@ -95,7 +94,6 @@ public class TicketBD extends Ticket implements Reabrible {
         if (this.getEstado().equals("CERRADO")) {
             throw new CambioEstadoException("Se intentó cerrar un estado que ya está cerrado.");
         }
-        cantidadActual--;
         this.setEstado("CERRADO");
     }
 
@@ -107,16 +105,18 @@ public class TicketBD extends Ticket implements Reabrible {
         }
     }
 
-    public void reabrir() {
+    public void reabrir(int cantidadActual) {
         if (this.isReabrible()) {
-            this.estado = "ABIERTO";
-            cantidadActual--;
+            if (cantidadActual < MAXIMO_PERMITIDO) {
+                this.setEstado("ABIERTO");
+            } else {
+                throw new CuotaMaximaException("Cuota máxima alcanzada: " + MAXIMO_PERMITIDO);
+            }
         }
     }
 
-    public static TicketBD crearTicketBD(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String nombreProducto, String versionProducto, String codigoErrorSQL, String mensajeError, String sistemaOperativo, String identificadorLicencia) throws CuotaMaximaException {
+    public static TicketBD crearTicketBD(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String nombreProducto, String versionProducto, String codigoErrorSQL, String mensajeError, String sistemaOperativo, String identificadorLicencia, int cantidadActual) throws CuotaMaximaException {
         if (cantidadActual < MAXIMO_PERMITIDO) {
-            cantidadActual++;
             return new TicketBD(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, clienteOriginador, tecnicoCreador, tecnicoResponsable, nombreProducto, versionProducto, codigoErrorSQL, mensajeError, sistemaOperativo, identificadorLicencia);
         } else {
             throw new CuotaMaximaException("Cuota máxima alcanzada: " + MAXIMO_PERMITIDO);
