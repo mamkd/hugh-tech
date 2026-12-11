@@ -163,7 +163,7 @@ public class TicketDAOMySQL implements TicketDAO {
 
 
                 if (ticket instanceof TicketAntivirus ticketAntivirus){
-                    ps.setNull(1, 1);
+                    ps.setInt(1, 1);
 
 
                     ps.setString(10, ticketAntivirus.getVersionAntivirus());
@@ -190,6 +190,10 @@ public class TicketDAOMySQL implements TicketDAO {
 
 
                 } else if (ticket instanceof TicketBD ticketBD){
+
+                    ps.setInt(1, 2);
+
+
                     ps.setString(20, ticketBD.getNombreProducto());
                     ps.setString(21, ticketBD.getVersionProducto());
                     ps.setString(22, ticketBD.getCodigoErrorSQL());
@@ -217,7 +221,7 @@ public class TicketDAOMySQL implements TicketDAO {
 
 
                 } else if (ticket instanceof TicketTender ticketTender){
-                    ps.setNull(1, 3);
+                    ps.setInt(1, 3);
 
                     ps.setString(26, ticketTender.getSistemaOperativo());
                     ps.setString(27, ticketTender.getEdicionProducto());
