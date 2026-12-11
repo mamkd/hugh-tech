@@ -2,7 +2,6 @@ package cl.duoc.hughtech.dao;
 
 import cl.duoc.hughtech.model.Ticket;
 
-import java.sql.SQLException;
 import java.util.List;
 
 public interface TicketDAO {
@@ -14,6 +13,8 @@ public interface TicketDAO {
     void actualizar(Ticket ticket) throws PersistenciaException;
 
     void eliminar(String numeroTicket) throws PersistenciaException;
+
+    int contarTicketsActivosPorTipo(String tipoTicket) throws PersistenciaException;
 
 
 }
