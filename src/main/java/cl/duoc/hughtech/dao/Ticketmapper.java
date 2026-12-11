@@ -32,7 +32,7 @@ public class Ticketmapper {
         String categoriaProblema = rs.getString("categoria_problema");
         String categoriaMalware = rs.getString("categoria_malware");
 
-            ticket = new TicketAntivirus(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, estado, clienteOriginador, tecnicoCreador, tecnicoResponsable, versionAntivirus, versionMotor, versionVirusDefinition, fechaUltimaActualizacion, proteccionTiempoRealActivada, porcentajeUsoCPU, usoMemoria, planCliente, categoriaProblema, categoriaMalware);
+        ticket = new TicketAntivirus(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad,  clienteOriginador, tecnicoCreador, tecnicoResponsable, versionAntivirus, versionMotor, versionVirusDefinition, fechaUltimaActualizacion, proteccionTiempoRealActivada, porcentajeUsoCPU, usoMemoria, planCliente, categoriaProblema, categoriaMalware);
 
         } else if (tipo == 2){
           String nombreProducto = rs.getString("nombre_producto");
@@ -42,7 +42,7 @@ public class Ticketmapper {
           String sistemaOperativo =  rs.getString("sistema_operativo");
           String identificadorLicencia =  rs.getString("identificador_licencia");
 
-          ticket = new TicketBD(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, estado, clienteOriginador, tecnicoCreador, tecnicoResponsable, nombreProducto, versionProducto, codigoErrorSQL, mensajeError, sistemaOperativo, identificadorLicencia);
+          ticket = new TicketBD(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad,  clienteOriginador, tecnicoCreador, tecnicoResponsable, nombreProducto, versionProducto, codigoErrorSQL, mensajeError, sistemaOperativo, identificadorLicencia);
 
 
 
@@ -52,11 +52,12 @@ public class Ticketmapper {
             String versionProducto = rs.getString("version_producto");
             String fabricanteCPU = rs.getString("fabricante_cpu");
 
-            ticket = new TicketTender(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, estado, clienteOriginador, tecnicoCreador, tecnicoResponsable, sistemaOperativo, edicionProducto, versionProducto, fabricanteCPU);
+            ticket = new TicketTender(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, clienteOriginador, tecnicoCreador, tecnicoResponsable, sistemaOperativo, edicionProducto, versionProducto, fabricanteCPU);
 
         } else {
             throw new SQLException("Error: " + tipo);
         }
+        ticket.setEstado(estado);
         return ticket;
 
     }
