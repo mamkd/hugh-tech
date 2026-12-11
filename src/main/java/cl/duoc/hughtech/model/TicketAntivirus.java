@@ -24,7 +24,6 @@ public class TicketAntivirus extends Ticket implements Reabrible {
     ));
 
     public static final int MAXIMO_PERMITIDO = 100;
-    public static int cantidadActual = 0;
 
     private String versionAntivirus;
     private String versionMotor;
@@ -157,7 +156,7 @@ public class TicketAntivirus extends Ticket implements Reabrible {
 
     public void setCategoriaMalware(String categoriaMalware) throws IllegalArgumentException {
         if (UtilsValidacion.validarTextoGenerico(categoriaMalware, "Categoría del problema", 50)) {
-            if (!this.categoriaMalware.equals("MALWARE")) {
+            if (!this.categoriaProblema.equals("MALWARE")) {
                 throw new IllegalArgumentException("No puede asignarse una categoría de malware si la categoría de problema no es MALWARE.");
             }
             if (!FACTOR_MALWARE.containsKey(categoriaMalware)) {
@@ -176,7 +175,6 @@ public class TicketAntivirus extends Ticket implements Reabrible {
         if (this.getEstado().equals("CERRADO")) {
             throw new CambioEstadoException("Se intentó cerrar un estado que ya está cerrado.");
         }
-        cantidadActual--;
         this.setEstado("CERRADO");
     }
 
@@ -188,14 +186,18 @@ public class TicketAntivirus extends Ticket implements Reabrible {
         }
     }
 
-    public void reabrir() {
+    public void reabrir(int cantidadActual) {
         if (this.isReabrible()) {
-            this.estado = "ABIERTO";
-            cantidadActual--;
+            if (cantidadActual < MAXIMO_PERMITIDO) {
+                this.setEstado("ABIERTO");
+            }
+            else {
+                throw new CuotaMaximaException("Cuota máxima alcanzada: " + MAXIMO_PERMITIDO);
+            }
         }
     }
 
-    public static TicketAntivirus crearTicketAntivirus(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String versionAntivirus, String versionMotor, String versionVirusDefinition, LocalDate fechaUltimaActualizacion, boolean proteccionTiempoRealActivada, double porcentajeUsoCPU, double usoMemoria, String planCliente, String categoriaProblema, String categoriaMalware) throws CuotaMaximaException {
+    public static TicketAntivirus crearTicketAntivirus(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String versionAntivirus, String versionMotor, String versionVirusDefinition, LocalDate fechaUltimaActualizacion, boolean proteccionTiempoRealActivada, double porcentajeUsoCPU, double usoMemoria, String planCliente, String categoriaProblema, String categoriaMalware, int cantidadActual) throws CuotaMaximaException {
         if (cantidadActual < MAXIMO_PERMITIDO) {
             return new TicketAntivirus(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, clienteOriginador, tecnicoCreador, tecnicoResponsable, versionAntivirus, versionMotor, versionVirusDefinition, fechaUltimaActualizacion, proteccionTiempoRealActivada, porcentajeUsoCPU, usoMemoria, planCliente, categoriaProblema, categoriaMalware);
         } else {

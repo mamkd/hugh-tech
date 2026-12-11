@@ -9,7 +9,7 @@ public abstract class Ticket {
 
     private static final Set<String> PRIORIDADES_PERMITIDAS = new HashSet<>(Set.of("ALTA", "MEDIA", "BAJA"));
     private static final Set<String> ESTADOS_PERMITIDOS = new HashSet<>(Set.of("ABIERTO", "EN PROCESO", "CERRADO"));
-    private static final String REGEX_NUMERO_TICKET = "[A-Z]{2}\\d{6}";
+    private static final String REGEX_NUMERO_TICKET = "[A-Z]{2}-\\d{6}";
 
     protected String numeroTicket;
     protected LocalDate fechaCreacion;

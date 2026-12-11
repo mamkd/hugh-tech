@@ -4,6 +4,6 @@ public interface Reabrible {
 
     boolean isReabrible();
 
-    void reabrir();
+    void reabrir(int cantidadActual);
 
 }

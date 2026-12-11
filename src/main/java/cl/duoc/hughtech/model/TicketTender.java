@@ -14,7 +14,6 @@ public class TicketTender extends Ticket {
     ));
 
     public static final int MAXIMO_PERMITIDO = 10;
-    public static int cantidadActual = 0;
 
 
     private String sistemaOperativo;
@@ -77,7 +76,6 @@ public class TicketTender extends Ticket {
         if (this.getEstado().equals("CERRADO")) {
             throw new CambioEstadoException("Se intentó cerrar un estado que ya está cerrado.");
         }
-        cantidadActual--;
         this.setEstado("CERRADO");
     }
 
@@ -85,9 +83,8 @@ public class TicketTender extends Ticket {
         return TIEMPOS_SISTEMA_OPERATIVO.get(this.sistemaOperativo);
     }
 
-    public static TicketTender crearTicketTender(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String sistemaOperativo, String edicionProducto, String versionProducto, String fabricanteGPU) throws CuotaMaximaException {
+    public static TicketTender crearTicketTender(String numeroTicket, LocalDate fechaCreacion, LocalTime horaCreacion, String descripcion, String prioridad, Cliente clienteOriginador, Tecnico tecnicoCreador, Tecnico tecnicoResponsable, String sistemaOperativo, String edicionProducto, String versionProducto, String fabricanteGPU, int cantidadActual) throws CuotaMaximaException {
         if (cantidadActual < MAXIMO_PERMITIDO) {
-            cantidadActual++;
             return new TicketTender(numeroTicket, fechaCreacion, horaCreacion, descripcion, prioridad, clienteOriginador, tecnicoCreador, tecnicoResponsable, sistemaOperativo, edicionProducto, versionProducto, fabricanteGPU);
         } else {
             throw new CuotaMaximaException("Cuota máxima alcanzada: " + MAXIMO_PERMITIDO);
