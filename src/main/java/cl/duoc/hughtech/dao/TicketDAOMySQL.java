@@ -1,3 +1,4 @@
+/*
 package cl.duoc.hughtech.dao;
 
 import cl.duoc.hughtech.dataBaseConnection.ConexionBD;
@@ -23,7 +24,7 @@ public class TicketDAOMySQL implements TicketDAO {
 
             try (ResultSet rs = ps.executeQuery()){
                 if (rs.next()){
-                    return (Cliente) PersonaMapper.mapper(rs, new HashSet<>(), new HashSet<>(), new HashSet<>(), new HashSet<>());
+                    return (Cliente) PersonaMapper.mapperCliente(rs, new HashSet<>(), new HashSet<>(), new HashSet<>(), new HashSet<>());
 
 
                 } throw new SQLException("Error no se encontro cliente");
@@ -459,3 +460,4 @@ public class TicketDAOMySQL implements TicketDAO {
 
     }
 }
+*/
